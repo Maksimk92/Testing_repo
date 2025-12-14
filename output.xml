@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.9 on win32)" generated="2025-11-24T16:24:56.965980" rpa="false" schemaversion="5">
+<suite id="s1" name="Robot" source="C:\Users\garre\OneDrive\Documents\GitHub\group-1-project-super_team\tests\acceptance\robot">
+<suite id="s1-s1" name="Task Workflow" source="C:\Users\garre\OneDrive\Documents\GitHub\group-1-project-super_team\tests\acceptance\robot\task_workflow.robot">
+<kw name="Open Browser To App" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:24:57.215443" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5000/tasks'.</msg>
+<arg>${BASE_URL}/tasks</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:24:57.215214" elapsed="1.762793"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-11-24T16:24:58.978203" elapsed="0.033703"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//nav</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.012149" elapsed="0.011645"/>
+</kw>
+<status status="PASS" start="2025-11-24T16:24:57.214683" elapsed="1.809223"/>
+</kw>
+<test id="s1-s1-t1" name="Add Task Happy Path" line="14">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:24:59.024631" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.024428" elapsed="0.252678"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.277418" elapsed="0.007296"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:24:59.285195" level="INFO">Typing text 'RF Add Task' into text field 'css:input[name="title"]'.</msg>
+<arg>css:input[name="title"]</arg>
+<arg>RF Add Task</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.284995" elapsed="0.069151"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:24:59.354840" level="INFO">Typing text 'Created by Robot Framework' into text field 'css:input[name="description"]'.</msg>
+<arg>css:input[name="description"]</arg>
+<arg>Created by Robot Framework</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.354542" elapsed="0.059122"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:24:59.414204" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.413973" elapsed="0.073052"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>RF Add Task</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.487366" elapsed="0.854284"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:00.351627" level="INFO">Current page contains text 'Created by Robot Framework'.</msg>
+<arg>Created by Robot Framework</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-24T16:25:00.341960" elapsed="0.009776"/>
+</kw>
+<doc>Create a new task and verify it appears on the task list.</doc>
+<status status="PASS" start="2025-11-24T16:24:59.023980" elapsed="1.328035"/>
+</test>
+<test id="s1-s1-t2" name="Server-Side Validation For Empty Title" line="24">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:00.353235" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:25:00.353054" elapsed="0.538780"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:00.892173" elapsed="0.006492"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:00.900124" level="INFO">Executing JavaScript:
+var t=document.querySelector('input[name="title"]'); if(t){t.removeAttribute('required');}var f=document.querySelector('form'); if(f){f.submit();}
+Without any arguments.</msg>
+<arg>var t=document.querySelector('input[name="title"]'); if(t){t.removeAttribute('required');}</arg>
+<arg>var f=document.querySelector('form'); if(f){f.submit();}</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2025-11-24T16:25:00.898957" elapsed="0.542805"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Title is required.</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.442109" elapsed="0.008826"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:01.458560" level="INFO">Current page contains text 'Title is required.'.</msg>
+<arg>Title is required.</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.451287" elapsed="0.007421"/>
+</kw>
+<doc>Submitting an empty title should show a validation error.</doc>
+<status status="PASS" start="2025-11-24T16:25:00.352538" elapsed="1.106504"/>
+</test>
+<test id="s1-s1-t3" name="Edit Task Updates Title And Description" line="35">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:01.460349" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.460155" elapsed="0.533191"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.993684" elapsed="0.005580"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:01.999741" level="INFO">Typing text 'Robot Edit Original' into text field 'css:input[name="title"]'.</msg>
+<arg>css:input[name="title"]</arg>
+<arg>Robot Edit Original</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.999540" elapsed="0.059498"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:02.059747" level="INFO">Typing text 'Original description from Robot' into text field 'css:input[name="description"]'.</msg>
+<arg>css:input[name="description"]</arg>
+<arg>Original description from Robot</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:02.059432" elapsed="0.062297"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:02.122278" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:02.122049" elapsed="0.842775"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Robot Edit Original</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:02.965203" elapsed="0.009849"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:02.975918" level="INFO">Clicking button 'xpath=//article[.//h2[normalize-space()="Robot Edit Original"]]//button[contains(@class,"btn-edit")]'.</msg>
+<arg>xpath=//article[.//h2[normalize-space()="Robot Edit Original"]]//button[contains(@class,"btn-edit")]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:02.975658" elapsed="0.318297"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=task-title</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.294357" elapsed="0.266694"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=task-title</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.561382" elapsed="0.024616"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:03.586689" level="INFO">Typing text 'Robot Edit Updated' into text field 'id=task-title'.</msg>
+<arg>id=task-title</arg>
+<arg>Robot Edit Updated</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.586471" elapsed="0.063290"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=task-description</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.650131" elapsed="0.024418"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:03.675215" level="INFO">Typing text 'Updated description from Robot' into text field 'id=task-description'.</msg>
+<arg>id=task-description</arg>
+<arg>Updated description from Robot</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.674930" elapsed="0.059134"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:03.734648" level="INFO">Clicking button 'xpath=//button[@type="submit" and normalize-space()="Save Changes"]'.</msg>
+<arg>xpath=//button[@type="submit" and normalize-space()="Save Changes"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.734400" elapsed="0.061089"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Robot Edit Updated</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:03.795816" elapsed="0.802176"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:04.607382" level="INFO">Current page contains text 'Updated description from Robot'.</msg>
+<arg>Updated description from Robot</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-24T16:25:04.598286" elapsed="0.009193"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:04.621152" level="INFO">Current page does not contain text 'Robot Edit Original'.</msg>
+<arg>Robot Edit Original</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="PASS" start="2025-11-24T16:25:04.607739" elapsed="0.013522"/>
+</kw>
+<doc>Create a task, edit it, and verify updated title/description appear on the list.</doc>
+<status status="PASS" start="2025-11-24T16:25:01.459632" elapsed="3.161938"/>
+</test>
+<test id="s1-s1-t4" name="Edit Task With Empty Title Shows Validation Error" line="60">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:04.622744" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:25:04.622577" elapsed="0.532190"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:05.155080" elapsed="0.005754"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:05.161308" level="INFO">Typing text 'Robot Empty Title Test' into text field 'css:input[name="title"]'.</msg>
+<arg>css:input[name="title"]</arg>
+<arg>Robot Empty Title Test</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:05.161113" elapsed="0.057959"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:05.219620" level="INFO">Typing text 'Description before empty-title test' into text field 'css:input[name="description"]'.</msg>
+<arg>css:input[name="description"]</arg>
+<arg>Description before empty-title test</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:05.219372" elapsed="0.061641"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:05.281507" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:05.281309" elapsed="0.047030"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Robot Empty Title Test</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:05.328690" elapsed="0.798787"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:06.128033" level="INFO">Clicking button 'xpath=//article[.//h2[normalize-space()="Robot Empty Title Test"]]//button[contains(@class,"btn-edit")]'.</msg>
+<arg>xpath=//article[.//h2[normalize-space()="Robot Empty Title Test"]]//button[contains(@class,"btn-edit")]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:06.127801" elapsed="0.319650"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id=task-title</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:06.447809" elapsed="0.268617"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=task-title</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:06.716731" elapsed="0.024521"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:06.741911" level="INFO">Clicking button 'xpath=//button[@type="submit" and normalize-space()="Save Changes"]'.</msg>
+<arg>xpath=//button[@type="submit" and normalize-space()="Save Changes"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:06.741692" elapsed="0.304025"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Title is required.</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.046074" elapsed="0.265477"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:07.317765" level="INFO">Current page contains element 'id=task-title'.</msg>
+<arg>id=task-title</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.311881" elapsed="0.005992"/>
+</kw>
+<doc>Editing a task to have an empty title should show server-side validation error.</doc>
+<status status="PASS" start="2025-11-24T16:25:04.622033" elapsed="2.696157"/>
+</test>
+<test id="s1-s1-t5" name="Delete Task Removes It From List" line="78">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:07.319294" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.319146" elapsed="0.538273"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.857703" elapsed="0.005998"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:07.864172" level="INFO">Typing text 'Robot Delete Me' into text field 'css:input[name="title"]'.</msg>
+<arg>css:input[name="title"]</arg>
+<arg>Robot Delete Me</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.863977" elapsed="0.068330"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:07.933080" level="INFO">Typing text 'Will be deleted' into text field 'css:input[name="description"]'.</msg>
+<arg>css:input[name="description"]</arg>
+<arg>Will be deleted</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.932847" elapsed="0.062606"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:07.996420" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.995796" elapsed="0.848617"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Robot Delete Me</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:08.844762" elapsed="0.008801"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:08.854130" level="INFO">Clicking button 'xpath=//article[.//h2[normalize-space()="Robot Delete Me"]]//button[contains(@class,"btn-delete")]'.</msg>
+<arg>xpath=//article[.//h2[normalize-space()="Robot Delete Me"]]//button[contains(@class,"btn-delete")]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:08.853895" elapsed="0.848016"/>
+</kw>
+<kw name="Wait Until Page Does Not Contain" owner="SeleniumLibrary">
+<arg>Robot Delete Me</arg>
+<doc>Waits until ``text`` disappears from the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:09.702250" elapsed="0.006908"/>
+</kw>
+<doc>Create a task and delete it, verify it disappears from the list.</doc>
+<status status="PASS" start="2025-11-24T16:25:07.318695" elapsed="2.390718"/>
+</test>
+<test id="s1-s1-t6" name="Complete Task Marks It Completed" line="93">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:09.710508" level="INFO">Opening url 'http://localhost:5000/tasks/new'</msg>
+<arg>${BASE_URL}/tasks/new</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-24T16:25:09.710308" elapsed="0.538238"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>css:input[name="title"]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:10.248870" elapsed="0.005867"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:10.255241" level="INFO">Typing text 'Robot Complete Me' into text field 'css:input[name="title"]'.</msg>
+<arg>css:input[name="title"]</arg>
+<arg>Robot Complete Me</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:10.255037" elapsed="0.060975"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:10.316564" level="INFO">Typing text 'Will be marked as complete' into text field 'css:input[name="description"]'.</msg>
+<arg>css:input[name="description"]</arg>
+<arg>Will be marked as complete</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:10.316311" elapsed="0.069575"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:10.386427" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:10.386198" elapsed="0.875661"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Robot Complete Me</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-24T16:25:11.262167" elapsed="0.008520"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:11.271372" level="INFO">Clicking button 'xpath=//article[.//h2[normalize-space()="Robot Complete Me"]]//button[contains(@class,"btn-complete")]'.</msg>
+<arg>xpath=//article[.//h2[normalize-space()="Robot Complete Me"]]//button[contains(@class,"btn-complete")]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:11.271053" elapsed="0.857041"/>
+</kw>
+<kw name="Get Element Attribute" owner="SeleniumLibrary">
+<msg time="2025-11-24T16:25:12.141626" level="INFO">${classes} = task-item task-completed</msg>
+<var>${classes}</var>
+<arg>xpath=//article[.//h2[normalize-space()="Robot Complete Me"]]</arg>
+<arg>class</arg>
+<doc>Returns the value of ``attribute`` from the element ``locator``.</doc>
+<status status="PASS" start="2025-11-24T16:25:12.128420" elapsed="0.013249"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${classes}</arg>
+<arg>task-completed</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-11-24T16:25:12.141941" elapsed="0.000195"/>
+</kw>
+<doc>Create a task and mark it as complete, verifying the completed CSS class.</doc>
+<status status="PASS" start="2025-11-24T16:25:09.709821" elapsed="2.432535"/>
+</test>
+<kw name="Close Browser" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-11-24T16:25:12.143298" elapsed="2.092200"/>
+</kw>
+<status status="PASS" start="2025-11-24T16:25:12.143130" elapsed="2.092486"/>
+</kw>
+<doc>Robot Framework UI suite for Task Management (add, edit, complete, delete).
+Mirrors Selenium flows as closely as possible.</doc>
+<status status="PASS" start="2025-11-24T16:24:56.993350" elapsed="17.242301"/>
+</suite>
+<status status="PASS" start="2025-11-24T16:24:56.967718" elapsed="17.268723"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Robot" id="s1" pass="6" fail="0" skip="0">Robot</stat>
+<stat name="Task Workflow" id="s1-s1" pass="6" fail="0" skip="0">Robot.Task Workflow</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

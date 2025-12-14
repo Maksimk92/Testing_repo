@@ -1,0 +1,65 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="attrs" />
+          <option value="blinker" />
+          <option value="certifi" />
+          <option value="cffi" />
+          <option value="charset-normalizer" />
+          <option value="click" />
+          <option value="colorama" />
+          <option value="coverage" />
+          <option value="Flask" />
+          <option value="Flask-SQLAlchemy" />
+          <option value="gherkin-official" />
+          <option value="greenlet" />
+          <option value="h11" />
+          <option value="idna" />
+          <option value="iniconfig" />
+          <option value="itsdangerous" />
+          <option value="Jinja2" />
+          <option value="Mako" />
+          <option value="MarkupSafe" />
+          <option value="outcome" />
+          <option value="packaging" />
+          <option value="parse" />
+          <option value="parse_type" />
+          <option value="playwright" />
+          <option value="pluggy" />
+          <option value="pycparser" />
+          <option value="pyee" />
+          <option value="Pygments" />
+          <option value="PySocks" />
+          <option value="pytest" />
+          <option value="pytest-base-url" />
+          <option value="pytest-bdd" />
+          <option value="pytest-cov" />
+          <option value="pytest-playwright" />
+          <option value="python-slugify" />
+          <option value="requests" />
+          <option value="selenium" />
+          <option value="six" />
+          <option value="sniffio" />
+          <option value="sortedcontainers" />
+          <option value="SQLAlchemy" />
+          <option value="text-unidecode" />
+          <option value="trio" />
+          <option value="trio-websocket" />
+          <option value="typing_extensions" />
+          <option value="urllib3" />
+          <option value="websocket-client" />
+          <option value="Werkzeug" />
+          <option value="wsproto" />
+          <option value="asgiref" />
+          <option value="Django" />
+          <option value="sqlparse" />
+          <option value="stripe" />
+          <option value="tzdata" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
